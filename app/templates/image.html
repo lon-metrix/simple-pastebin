@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ filename }} - Pastebin</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .header { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+        .back-link { color: #007cba; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+        img { max-width: 100%; height: auto; display: block; margin: 20px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .direct-link { margin-top: 20px; padding: 10px; background: #f5f5f5; border-radius: 5px; }
+        .direct-link a { color: #007cba; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="back-link">← Back to Upload</a>
+        <h2>{{ filename }}</h2>
+    </div>
+    <img src="{{ file_url }}" alt="{{ filename }}">
+    <div class="direct-link">
+        <strong>Direct link:</strong> <a href="{{ file_url }}">{{ file_url }}</a>
+    </div>
+</body>
+</html>

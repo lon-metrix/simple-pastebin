@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  pastebin:
+    build: ./app
+    container_name: pastebin_app
+    volumes:
+      - uploads_data:/app/uploads
+    networks:
+      - pastebin_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: pastebin_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - pastebin
+    networks:
+      - pastebin_network
+
+volumes:
+  uploads_data:
+
+networks:
+  pastebin_network:
+    driver: bridge
